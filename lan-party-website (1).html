@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAN Party CS:GO - Espai Fontana</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(10, 10, 10, 0.3) 0%, rgba(10, 10, 10, 0.95) 70%, #0a0a0a 100%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        header {
+            text-align: center;
+            padding: 80px 20px;
+            margin-bottom: 40px;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(138, 43, 226, 0.4);
+            background-image: url('https://wallpapers.com/images/hd/counter-terrorist-4k-cs-go-2noq7zoc1n5i5beo.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.1s ease;
+        }
+
+        header:hover {
+            transform: scale(1.01);
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.3) 0%, rgba(0, 0, 0, 0.7) 100%);
+            backdrop-filter: blur(1px);
+            z-index: 1;
+            transition: background 0.3s ease;
+        }
+
+        header:hover::before {
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.4) 0%, rgba(0, 0, 0, 0.6) 100%);
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-shadow: 0 0 30px rgba(138, 43, 226, 0.8);
+            color: #fff;
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            opacity: 0.95;
+            color: #dda0ff;
+        }
+
+        .date-banner {
+            background: rgba(138, 43, 226, 0.3);
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border: 2px solid rgba(138, 43, 226, 0.6);
+        }
+
+        .info-section {
+            background: rgba(20, 20, 20, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .info-section:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(138, 43, 226, 0.4);
+            border-color: rgba(138, 43, 226, 0.6);
+            background: rgba(30, 20, 40, 0.95);
+        }
+
+        h2 {
+            color: #a855f7;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .icon {
+            font-size: 1.3em;
+        }
+
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .highlight-card {
+            background: rgba(138, 43, 226, 0.15);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #a855f7;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .highlight-card::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.3) 0%, transparent 70%);
+            transition: all 0.5s ease;
+        }
+
+        .highlight-card:hover {
+            transform: translateX(15px) scale(1.05) rotate(1deg);
+            background: rgba(138, 43, 226, 0.35);
+            box-shadow: 0 10px 30px rgba(138, 43, 226, 0.5);
+            border-left-width: 8px;
+        }
+
+        .highlight-card:hover::before {
+            top: 50%;
+            right: 50%;
+        }
+
+        .highlight-card h3 {
+            color: #c084fc;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        ul {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        ul li {
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            font-size: 1.1em;
+        }
+
+        ul li:before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            font-size: 1.2em;
+            color: #a855f7;
+        }
+
+        .form-section {
+            background: rgba(20, 20, 20, 0.95);
+            border-radius: 20px;
+            padding: 50px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(138, 43, 226, 0.4);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .form-section:hover {
+            border-color: rgba(138, 43, 226, 0.7);
+            box-shadow: 0 10px 40px rgba(138, 43, 226, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #c084fc;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(138, 43, 226, 0.4);
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #a855f7;
+            background: rgba(138, 43, 226, 0.1);
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.3);
+        }
+
+        select option {
+            background: #1a1a1a;
+            color: #fff;
+        }
+
+        button {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+            color: #fff;
+            padding: 18px 50px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(138, 43, 226, 0.5);
+        }
+
+        .success-message {
+            display: none;
+            background: rgba(46, 213, 115, 0.2);
+            border: 2px solid #2ed573;
+            color: #2ed573;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 25px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .info-box {
+            background: rgba(138, 43, 226, 0.15);
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid rgba(138, 43, 226, 0.3);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-box::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .info-box:hover {
+            background: rgba(138, 43, 226, 0.3);
+            border-color: rgba(138, 43, 226, 0.7);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.4);
+        }
+
+        .info-box:hover::after {
+            left: 100%;
+        }
+
+        .info-box h3 {
+            color: #c084fc;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                min-height: 300px;
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>LAN PARTY CS:GO</h1>
+                <p class="subtitle">Espai Jove La Fontana</p>
+                <div class="date-banner">📅 16 de Agosto de 2026</div>
+            </div>
+        </header>
+
+        <div class="info-section">
+            <h2><span class="icon">🏆</span> ¿Qué es?</h2>
+            <p style="font-size: 1.2em;">Una LAN Party épica de Counter-Strike: Global Offensive organizada por estudiantes del Institut Poblenou. Torneo por eliminatorias, comentaristas en directo, y mucho más. ¡Vive la experiencia de un torneo eSports profesional!</p>
+        </div>
+
+        <div class="highlights">
+            <div class="highlight-card">
+                <h3>🎯 Torneo Competitivo</h3>
+                <p>Formato eliminatorias con semifinales y gran final proyectada en pantalla gigante</p>
+            </div>
+            <div class="highlight-card">
+                <h3>🎙️ Casting en Vivo</h3>
+                <p>Comentaristas narrando las partidas como en los torneos profesionales</p>
+            </div>
+            <div class="highlight-card">
+                <h3>🎨 Actividades Extra</h3>
+                <p>Talleres de PC, concursos de diseño, sorteos y mucho más</p>
+            </div>
+            <div class="highlight-card">
+                <h3>🌟 Para Todos</h3>
+                <p>Tanto si juegas como si solo quieres ver, hay espacio para ti</p>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2><span class="icon">📋</span> Detalles del Evento</h2>
+            <div class="grid-2">
+                <div class="info-box">
+                    <h3>📍 Lugar</h3>
+                    <p style="font-size: 1.2em;">Espai Jove La Fontana</p>
+                    <p style="opacity: 0.8; margin-top: 10px;">Aula 51-52</p>
+                </div>
+                <div class="info-box">
+                    <h3>📅 Fecha y Hora</h3>
+                    <p style="font-size: 1.2em;">16 de Agosto de 2026</p>
+                    <p style="opacity: 0.8; margin-top: 10px;">Todo el día: clasificatorias, semifinales y final</p>
+                </div>
+                <div class="info-box">
+                    <h3>👥 Plazas</h3>
+                    <p style="font-size: 1.2em;">Hasta 40 jugadores</p>
+                    <p style="opacity: 0.8; margin-top: 10px;">¡Inscríbete pronto!</p>
+                </div>
+                <div class="info-box">
+                    <h3>🎁 Premios</h3>
+                    <p style="font-size: 1.2em;">Premios para ganadores</p>
+                    <p style="opacity: 0.8; margin-top: 10px;">+ Sorteos y merchandising</p>
+                </div>
+            </div>
+            
+            <h3 style="color: #c084fc; margin: 40px 0 20px 0; font-size: 1.5em;">🎯 Incluye:</h3>
+            <ul>
+                <li>Ordenador y conexión LAN de alta velocidad</li>
+                <li>Participación en el torneo oficial</li>
+                <li>Acceso a todas las actividades paralelas</li>
+                <li>Zona de descanso y convivencia</li>
+                <li>Premios para los ganadores</li>
+                <li>Experiencia inolvidable con tus compañeros</li>
+            </ul>
+        </div>
+
+        <div class="info-section">
+            <h2><span class="icon">🎪</span> Actividades</h2>
+            <ul>
+                <li><strong>Torneo CS:GO:</strong> Competición por eliminatorias con final épica</li>
+                <li><strong>Taller de montaje:</strong> Aprende sobre hardware y configuración</li>
+                <li><strong>Concurso de diseño:</strong> Crea el mejor cartel gamer</li>
+                <li><strong>Zona espectadores:</strong> Disfruta de las partidas en pantalla grande</li>
+                <li><strong>Sorteos y premios:</strong> Oportunidades de ganar merchandising</li>
+                <li><strong>Casters profesionales:</strong> Comentarios en directo con estilo pro</li>
+            </ul>
+        </div>
+
+        <div class="form-section">
+            <h2><span class="icon">📝</span> Inscripción</h2>
+            <p style="margin-bottom: 30px; font-size: 1.1em;">¡Rellena el formulario para asegurar tu plaza en la LAN Party!</p>
+            
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="nombre">Nombre completo *</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="curso">Curso *</label>
+                    <input type="text" id="curso" name="curso" placeholder="Ej: 2º Bachillerato" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="nickname">Nickname en CS:GO *</label>
+                    <input type="text" id="nickname" name="nickname" placeholder="Tu nombre de jugador" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="nivel">Nivel de experiencia *</label>
+                    <select id="nivel" name="nivel" required>
+                        <option value="">Selecciona tu nivel</option>
+                        <option value="principiante">Principiante - Estoy empezando</option>
+                        <option value="intermedio">Intermedio - Juego regularmente</option>
+                        <option value="avanzado">Avanzado - Tengo experiencia competitiva</option>
+                        <option value="espectador">Solo quiero ver y participar en actividades</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="comentarios">Comentarios o sugerencias</label>
+                    <textarea id="comentarios" name="comentarios" rows="4" placeholder="¿Algo que quieras decirnos?"></textarea>
+                </div>
+
+                <button type="submit">🚀 Confirmar Inscripción</button>
+
+                <div id="successMessage" class="success-message">
+                    ✅ ¡Inscripción completada! Nos vemos en la LAN Party 🎮
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                nombre: document.getElementById('nombre').value,
+                email: document.getElementById('email').value,
+                curso: document.getElementById('curso').value,
+                nickname: document.getElementById('nickname').value,
+                nivel: document.getElementById('nivel').value,
+                comentarios: document.getElementById('comentarios').value,
+                fecha_inscripcion: new Date().toLocaleString()
+            };
+            
+            console.log('Inscripción recibida:', formData);
+            
+            document.getElementById('successMessage').style.display = 'block';
+            
+            this.reset();
+            
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
